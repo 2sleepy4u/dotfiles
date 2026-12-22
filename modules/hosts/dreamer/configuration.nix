@@ -12,6 +12,7 @@
 
 		boot.loader.systemd-boot.enable = true;
 		boot.loader.systemd-boot.configurationLimit = 5;
+		boot.loader.efi.canTouchEfiVariables = true;
 		boot.kernelModules = [ "i915"  "snd_hda_intel" "snd_soc_skl" "hid_multitouch" "i2c_hid_acpi"];
 		boot.supportedFilesystems = [ "ntfs" "hfs+" "hfsplus"];
 		boot.kernelParams = [ "i915.force_probe=7d55" "i2c_hid_acpi.probe_defer=1" ]; 
@@ -26,24 +27,69 @@
 		hardware.enableRedistributableFirmware = true; 
 		hardware.ipu6.enable = true;
 		hardware.ipu6.platform = "ipu6epmtl";
+		hardware.firmware = [ pkgs.sof-firmware ];
+		hardware.graphics.enable32Bit = true;
+		hardware.graphics.extraPackages = with pkgs; [ vpl-gpu-rt ];
+		services.xserver.videoDrivers = [ "modesetting" ];
+		services.fprintd.enable = true;
 
 		services.usbmuxd = {
 			enable = true;
 			package = pkgs.usbmuxd2;
 		};
 		services.udev.packages = [ pkgs.probe-rs-tools ];
-		services.udev.extraRules = ''SUBSYSTEM=="hidraw", MODE="0666"'';
+		# hidraw for HID devices; the 0483 ones are ST-Link V2/V2-1/V3 probes.
+		services.udev.extraRules = ''
+		SUBSYSTEM=="hidraw", MODE="0666"
+		SUBSYSTEM=="usb", ATTR{idVendor}=="0483", ATTR{idProduct}=="3748", MODE="0666", GROUP="plugdev"
+		SUBSYSTEM=="usb", ATTR{idVendor}=="0483", ATTR{idProduct}=="374b", MODE="0666", GROUP="plugdev"
+		SUBSYSTEM=="usb", ATTR{idVendor}=="0483", ATTR{idProduct}=="3752", MODE="0666", GROUP="plugdev"
+		'';
 		programs.kdeconnect.enable = true;
 
 		time.timeZone = "Europe/Rome";
-		
+		i18n.defaultLocale = "en_US.UTF-8";
+		services.xserver.xkb.layout = "it";
+		console = {
+			font = "Lat2-Terminus16";
+			useXkbConfig = true;
+		};
+
 		services.pulseaudio.enable = false;
 		programs.xwayland.enable = true;
 		services.upower.enable = true;
+		# JACK through PipeWire for Reaper/yabridge; don't install jack2, its
+		# libjack would shadow PipeWire's.
 		services.pipewire = {
 			enable = true;
 			alsa.enable = true;
 			pulse.enable = true;
+			jack.enable = true;
+			extraConfig.jack."92-low-latency" = {
+				"context.properties" = {
+					"default.clock.rate" = 48000;
+					"default.clock.quantum" = 32;
+					"default.clock.min-quantum" = 32;
+					"default.clock.max-quantum" = 32;
+				};
+			};
+		};
+		services.printing.enable = true;
+		services.avahi = {
+			enable = true;
+			nssmdns4 = true;
+			openFirewall = true;
+		};
+		services.gvfs.enable = true;
+		services.tumbler.enable = true;
+		services.postgresql = {
+			ensureDatabases = [ "im2sleepy" ];
+			ensureUsers = [
+			{
+				name = "im2sleepy";
+				ensureDBOwnership = true;
+			}
+			];
 		};
 		xdg.portal = {
 			enable = true;
@@ -82,23 +128,18 @@
 		};
 		networking.firewall = {
 			enable = true;
-			allowedTCPPorts = [ 
-				3333
-				57621
+			allowedTCPPorts = [
+				57621 # spotify
 				4840
 				4855
 				5900
-				5050
-				8000
-				4222  # NATS client port
-				8222  # NATS monitoring port (optional)
+				5432  # postgres
 			];
 			allowedUDPPorts = [
-				5353
-					4840
-					4855
-					5900
-					5050
+				5353  # spotify
+				4840
+				4855
+				5900
 			];
 		};
 
@@ -127,8 +168,37 @@
 					usbutils
 					docker
 					git
+					libusbmuxd
+					libimobiledevice
+					ifuse
 			];
 		};
+
+		environment.systemPackages = with pkgs; [
+			jdk
+			ffmpeg
+			libheif
+			glow
+			wget
+			parted
+			efibootmgr
+			psmisc
+			lsof
+			fzf
+			vulkan-tools
+			libusb1
+		];
+
+		fonts.packages = with pkgs; [
+			google-fonts
+			fira-code
+			fira-code-symbols
+			nerd-fonts.fira-code
+			nerd-fonts.droid-sans-mono
+			nerd-fonts.jetbrains-mono
+			comic-mono
+			font-awesome
+		];
 
 		environment.pathsToLink = [ "share/thumbnailers" ];
 

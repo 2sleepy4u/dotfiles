@@ -7,6 +7,7 @@
     # From the machines config this laptop was installed with; never bump.
     home.stateVersion = "25.05";
     home.sessionVariables.NIXOS_OZONE_WL = "1";
+    home.sessionVariables.EDITOR = "nvim";
     home.packages = with pkgs; [
 	  spotify
 	  imv
@@ -20,6 +21,12 @@
 	  freecad
 	  bambu-studio
 	  nettools
+	  newsflash
+	  typst
+	  prismlauncher
+	  gnome-network-displays
+	  pavucontrol
+	  playerctl
 	  (discord.override {
 		   commandLineArgs = [
 		   "--enable-features=UseOzonePlatform,WaylandWindowDecorations"
@@ -27,8 +34,19 @@
 		   "--enable-wayland-ime"
 		   ];
 	   })
-      
+
+	  # music
+	  reaper
+	  vital
+	  surge
+	  surge-XT
+	  yabridge
+	  yabridgectl
+	  wine
+	  winetricks
     ];
+	home.file.".vst3/Vital.vst3".source = "${pkgs.vital}/lib/vst3/Vital.vst3";
+	home.file.".vst3/Surge.vst3".source = "${pkgs.surge}/lib/vst3/Surge.vst3";
 	# Colors come from noctalia (modules/features/noctalia.nix). catppuccin/nix
 	# only covers what has no noctalia template that works with HM-managed configs.
 	catppuccin.enable = false;

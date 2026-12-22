@@ -63,8 +63,6 @@
 			vulkan-tools
 			pciutils
 			lsof
-			libsForQt5.qt5.qtquickcontrols2
-			libsForQt5.qt5.qtgraphicaleffects
 			xdg-desktop-portal-gtk
 			
 		];

@@ -9,6 +9,8 @@
 				{
 					home-manager.useGlobalPkgs = true;
 					home-manager.useUserPackages = true;
+					# Rename files that are in the way (to *.hm-backup) instead of failing activation.
+					home-manager.backupFileExtension = "hm-backup";
 					home-manager.users.im2sleepy = self.homeModules.dreamerIm2sleepy;
 				}
 		];

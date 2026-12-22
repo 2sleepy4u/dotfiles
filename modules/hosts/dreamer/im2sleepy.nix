@@ -1,0 +1,49 @@
+{ self, inputs, ... }: {
+  flake.homeModules.im2sleepy = { pkgs, ... }: {
+    home.username = "im2sleepy";
+    home.homeDirectory = "/home/im2sleepy";
+    home.stateVersion = "25.11";
+    home.sessionVariables.NIXOS_OZONE_WL = "1";
+    home.packages = with pkgs; [
+	  spotify
+	  imv
+	  wl-clipboard
+	  thunar
+	  gnome-calculator
+	  direnv
+	  git
+	  ripgrep
+	  easyeffects
+	  freecad
+	  bambu-studio
+	  nettools
+	  (discord.override {
+		   commandLineArgs = [
+		   "--enable-features=UseOzonePlatform,WaylandWindowDecorations"
+		   "--ozone-platform=wayland"
+		   "--enable-wayland-ime"
+		   ];
+	   })
+      
+    ];
+	catppuccin.enable = true;
+	qt = {
+		enable = true;
+		platformTheme.name = "kvantum";
+		style.name = "kvantum";
+	};
+
+	catppuccin.kvantum.enable = true;
+    imports = [
+	  inputs.catppuccin.homeModules.catppuccin
+      self.homeModules.brave
+      self.homeModules.neovim
+	  self.homeModules.alacritty
+	  self.homeModules.tmux
+	  self.homeModules.starship
+	  self.homeModules.zsh
+	  self.homeModules.fuzzel
+	  self.homeModules.mpv      # add this
+    ];
+  };
+}

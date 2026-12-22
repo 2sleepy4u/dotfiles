@@ -2,12 +2,12 @@
 	flake.nixosModules.dreamerConfiguration = { pkgs, lib, ... }: {
 		imports =
 			[ 
-			inputs.catppuccin.nixosModules.catppuccin
 			self.nixosModules.dreamerHardware
 			self.nixosModules.niri
 			self.nixosModules.zsh
 			self.nixosModules.kmonad
 			self.nixosModules.postgres
+			self.nixosModules.sddm
 			];
 
 		boot.loader.systemd-boot.enable = true;
@@ -39,14 +39,6 @@
 		
 		services.pulseaudio.enable = false;
 		programs.xwayland.enable = true;
-		catppuccin.enable = true;
-		services.xserver.enable = true;
-		services.displayManager.sddm = {
-			enable = true;
-			theme = "catppuccin-mocha-mauve";
-			package = pkgs.kdePackages.sddm;
-		};
-		catppuccin.sddm.background = ../../../wallpapers/wallpaper.jpg;
 		services.upower.enable = true;
 		services.pipewire = {
 			enable = true;

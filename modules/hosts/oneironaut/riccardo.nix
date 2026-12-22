@@ -17,19 +17,20 @@
 	  openvpn
 	  slack
 	  easyeffects
-	  freecad
 	  # cura-appimage
 	  nettools
 	  wdisplays
 	  system-config-printer
 	  croc
 	  pulseaudio
+	  pavucontrol
 	  alsa-utils
 	  overskride
 	  fastfetch
 	  fd
 	  tree-sitter
 	  jq
+	  awscli2
     ];
 	# Colors come from noctalia (modules/features/noctalia.nix). catppuccin/nix
 	# only covers what has no noctalia template that works with HM-managed configs.

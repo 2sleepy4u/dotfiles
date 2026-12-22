@@ -1,8 +1,11 @@
 { self, inputs, ... }: {
-  flake.homeModules.im2sleepy = { pkgs, ... }: {
+  # Not `im2sleepy`: sleeper already defines that one, and same-named
+  # homeModules get merged into a single module.
+  flake.homeModules.dreamerIm2sleepy = { pkgs, ... }: {
     home.username = "im2sleepy";
     home.homeDirectory = "/home/im2sleepy";
-    home.stateVersion = "25.11";
+    # From the machines config this laptop was installed with; never bump.
+    home.stateVersion = "25.05";
     home.sessionVariables.NIXOS_OZONE_WL = "1";
     home.packages = with pkgs; [
 	  spotify

@@ -9,7 +9,7 @@
 				{
 					home-manager.useGlobalPkgs = true;
 					home-manager.useUserPackages = true;
-					home-manager.users.im2sleepy = self.homeModules.im2sleepy;
+					home-manager.users.im2sleepy = self.homeModules.dreamerIm2sleepy;
 				}
 		];
 	};

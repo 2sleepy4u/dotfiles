@@ -16,7 +16,6 @@
 		boot.supportedFilesystems = [ "ntfs" "hfs+" "hfsplus"];
 		boot.kernelParams = [ "i915.force_probe=7d55" "i2c_hid_acpi.probe_defer=1" ]; 
 		boot.kernelPackages = pkgs.linuxPackages_6_18;
-		boot.extraModprobeConfig = ''options snd-hda-intel model=dell-headset-multi'';
 
 		nix.settings.experimental-features = ["nix-command" "flakes"];
 		nixpkgs.config.allowUnfree = true;
@@ -120,6 +119,7 @@
 
 		users.users.im2sleepy = {
 			isNormalUser = true;
+			shell = pkgs.zsh;
 			initialPassword = "123";
 			extraGroups = [ "wheel" "libvirtd" "audio" "networkmanager" "dialout" "usb" "docker" "plugdev" "adbusers"];
 			packages = with pkgs; [
@@ -141,7 +141,9 @@
 		environment.pathsToLink = [ "share/thumbnailers" ];
 
 
-		system.stateVersion = "25.11"; # Did you read the comment?
+		# This laptop was installed with the machines config at 24.05; never bump.
+		# 25.11 would switch PostgreSQL 15 → 17 and a new, empty data dir.
+		system.stateVersion = "24.05";
 
 	};
 }

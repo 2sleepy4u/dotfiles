@@ -10,8 +10,8 @@
 	  imv
 	  wl-clipboard
 	  thunar
-	  qalculate-gtk
 	  direnv
+	  gnome-calculator
 	  git
       jdk21
 	  ripgrep
@@ -25,7 +25,12 @@
         ];
       })
     ];
-	catppuccin.enable = true;
+	# Colors come from noctalia (modules/features/noctalia.nix). catppuccin/nix
+	# only covers what has no noctalia template that works with HM-managed configs.
+	catppuccin.enable = false;
+	catppuccin.starship.enable = true;
+	catppuccin.mpv.enable = true;
+
     imports = [
 	  inputs.catppuccin.homeModules.catppuccin
       self.homeModules.brave
@@ -36,6 +41,7 @@
 	  self.homeModules.zsh
 	  self.homeModules.fuzzel
 	  self.homeModules.mpv      # add this
+	  self.homeModules.noctalia
 
     ];
   };

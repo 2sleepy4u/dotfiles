@@ -7,6 +7,7 @@
 			self.nixosModules.zsh
 			self.nixosModules.gaming
 			self.nixosModules.tailscale
+			self.nixosModules.sddm
 			inputs.catppuccin.nixosModules.catppuccin
 			];
 
@@ -49,23 +50,10 @@
 
 		users.users.im2sleepy = {
 			isNormalUser = true;
+			shell = pkgs.zsh;
 			description = "2sleepy";
 			extraGroups = [ "networkmanager" "wheel" ];
 			packages = [ ];
-		};
-
-		catppuccin.enable = true;
-		services.displayManager.sddm = {
-			enable = true;
-			theme = "catppuccin-mocha-mauve";
-			package = pkgs.kdePackages.sddm;
-
-			wayland = {
-				enable = true;
-
-# default compositor is "weston", you can optionally change it to kwin
-#compositor = "kwin";
-			};
 		};
 
 		nixpkgs.config.allowUnfree = true;
@@ -75,8 +63,6 @@
 			vulkan-tools
 			pciutils
 			lsof
-			libsForQt5.qt5.qtquickcontrols2
-			libsForQt5.qt5.qtgraphicaleffects
 			xdg-desktop-portal-gtk
 			
 		];

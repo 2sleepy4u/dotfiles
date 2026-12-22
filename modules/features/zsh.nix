@@ -1,7 +1,7 @@
 { self, inputs, ... }: {
 	flake.nixosModules.zsh = { pkgs, lib, ... }: {
+		# Login shells are set per user in each host's configuration.nix.
 		programs.zsh.enable = true;
-		users.users.im2sleepy.shell = pkgs.zsh;
 	};
 	flake.homeModules.zsh = { pkgs, lib, ... }: {
 		programs.zsh = {

@@ -50,6 +50,7 @@
 
 		users.users.im2sleepy = {
 			isNormalUser = true;
+			shell = pkgs.zsh;
 			description = "2sleepy";
 			extraGroups = [ "networkmanager" "wheel" ];
 			packages = [ ];

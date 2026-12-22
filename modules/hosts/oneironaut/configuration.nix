@@ -168,6 +168,7 @@
 
 		users.users.riccardo = {
 			isNormalUser = true;
+			shell = pkgs.zsh;
 			initialPassword = "123";
 			extraGroups = [ "wheel" "libvirtd" "audio" "networkmanager" "dialout" "usb" "docker" "plugdev" "adbusers"];
 			packages = with pkgs; [

@@ -28,6 +28,7 @@
 		# The greeter only sees system fonts.
 		fonts.packages = [ pkgs.source-serif pkgs.inter ];
 
-		systemd.tmpfiles.rules = [ "d /var/lib/greeter-wallpaper 0755 riccardo users -" ];
+		# Group-writable so whichever user is logged in can hand over their wallpaper.
+		systemd.tmpfiles.rules = [ "d /var/lib/greeter-wallpaper 0775 root users -" ];
 	};
 }

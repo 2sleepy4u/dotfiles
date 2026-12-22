@@ -25,9 +25,11 @@
         ];
       })
     ];
+	# Colors come from noctalia (modules/features/noctalia.nix). catppuccin/nix
+	# only covers what has no noctalia template that works with HM-managed configs.
 	catppuccin.enable = false;
-	# catppuccin.kvantum.enable = false;
-stylix.targets.qt.enable = false;
+	catppuccin.starship.enable = true;
+	catppuccin.mpv.enable = true;
 
     imports = [
 	  inputs.catppuccin.homeModules.catppuccin
@@ -39,7 +41,7 @@ stylix.targets.qt.enable = false;
 	  self.homeModules.zsh
 	  self.homeModules.fuzzel
 	  self.homeModules.mpv      # add this
-	  self.homeModules.stylix      # add this
+	  self.homeModules.noctalia
 
     ];
   };

@@ -7,7 +7,7 @@
 			self.nixosModules.zsh
 			self.nixosModules.gaming
 			self.nixosModules.tailscale
-			# self.nixosModules.stylix
+			self.nixosModules.sddm
 			inputs.catppuccin.nixosModules.catppuccin
 			];
 
@@ -53,20 +53,6 @@
 			description = "2sleepy";
 			extraGroups = [ "networkmanager" "wheel" ];
 			packages = [ ];
-		};
-
-		# catppuccin.enable = true;
-		services.displayManager.sddm = {
-			enable = true;
-			theme = "catppuccin-mocha-mauve";
-			package = pkgs.kdePackages.sddm;
-
-			wayland = {
-				enable = true;
-
-# default compositor is "weston", you can optionally change it to kwin
-#compositor = "kwin";
-			};
 		};
 
 		nixpkgs.config.allowUnfree = true;
